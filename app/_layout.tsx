@@ -1,24 +1,41 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { songsList } from '@/assets/Songs';
+import PlaybackService from '@/trackPlayerServices';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { useEffect } from 'react';
+import TrackPlayer, { Capability } from 'react-native-track-player';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
+try {
+  TrackPlayer.registerPlaybackService(() => PlaybackService);
+} catch (e) {
+  console.warn("Track Player native module is not available. Using a development build is required for playback.");
+}
+console.log('Player registered successfully')
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
 
+    async function setupPlayer() {
+      try {
+        await TrackPlayer.setupPlayer();
+        await TrackPlayer.updateOptions({
+          capabilities: [Capability.Play, Capability.Pause, Capability.SkipToNext, Capability.SkipToPrevious, Capability.Stop],
+
+        });
+        await TrackPlayer.reset();
+        await TrackPlayer.add(songsList);
+        console.log('Player setup successfully and added songslist')
+      } catch (e) {
+        console.log('Player setup error (likely missing native module):', e);
+      }
+    }
+
+    setupPlayer();
+  }, []);
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+
+
+
+    <Stack>
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+    </Stack>
   );
 }

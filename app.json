@@ -1,10 +1,15 @@
 {
   "expo": {
+    "splash": {
+      "image": "./assets/images/Gemini_Generated_Image_82ly0982ly0982ly.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#191F1D"
+    },
     "name": "Trackify2",
     "slug": "Trackify2",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/icon2.png",
     "scheme": "trackify2",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -19,7 +24,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.Trackify2"
     },
     "web": {
       "output": "static",
@@ -38,7 +44,8 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,
